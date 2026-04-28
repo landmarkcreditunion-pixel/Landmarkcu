@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOINT Business Checking | Landmark Credit Union</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --landmark-blue: #005596;
+            --landmark-light-blue: #0078c1;
+            --landmark-green: #4a8e2f;
+            --landmark-gold: #ffc72c;
+            --landmark-gray: #f5f5f5;
+            --landmark-dark-gray: #333;
+            --text-color: #333;
+            --bg-color: #fff;
+            --card-bg: #fff;
+            --header-bg: #fff;
+            --footer-bg: #333;
+            --footer-text: #fff;
+        }
+
+        [data-theme="dark"] {
+            --landmark-blue: #4a8e2f;
+            --landmark-green: #0078c1;
+            --text-color: #e0e0e0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --header-bg: #2d2d2d;
+            --footer-bg: #1a1a1a;
+            --footer-text: #e0e0e0;
+            --landmark-gray: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .landmark-header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .landmark-logo {
+            color: var(--landmark-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .landmark-logo span {
+            color: var(--landmark-green);
+        }
+
+        .theme-toggle {
+            background: var(--landmark-blue);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green));
+            color: white;
+            padding: 40px 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .btn-landmark {
+            background-color: var(--landmark-green);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-landmark:hover {
+            background-color: var(--landmark-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .user-dashboard {
+            background-color: var(--landmark-gray);
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            margin-top: -20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .account-balance {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--landmark-blue);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .quick-actions .btn {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 500;
+        }
+
+        .account-card {
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            height: 100%;
+            background: var(--card-bg);
+        }
+
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .account-header {
+            background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: var(--landmark-green);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th, .comparison-table td {
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green));
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.03);
+        }
+
+        .faq-section {
+            background-color: var(--landmark-gray);
+            padding: 60px 0;
+            border-radius: 20px;
+        }
+
+        .accordion-button {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--landmark-blue);
+            color: white;
+        }
+
+        .landmark-footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .app-badges img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .ncua-badge {
+            background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green));
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        /* Login Styles */
+        .login-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: none;
+            z-index: 1000;
+            padding: 10px 0;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        .mobile-nav-item {
+            text-align: center;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--landmark-blue);
+        }
+
+        .mobile-nav-item i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* Transfer Page Styles */
+        .transfer-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .transfer-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            background: var(--landmark-blue);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .step-active .step-number {
+            background: var(--landmark-green);
+        }
+
+        .step-completed .step-number {
+            background: var(--landmark-green);
+        }
+
+        .step-completed .step-number:after {
+            content: "✓";
+        }
+
+        .confirmation-box {
+            background: linear-gradient(135deg, rgba(0, 85, 150, 0.1), rgba(74, 142, 47, 0.1));
+            border-left: 4px solid var(--landmark-green);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .pending-payment {
+            background: linear-gradient(135deg, rgba(255, 199, 44, 0.1), rgba(255, 193, 7, 0.1));
+            border-left: 4px solid var(--landmark-gold);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .transaction-id {
+            background: var(--card-bg);
+            border: 2px dashed var(--landmark-blue);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        /* Pay Bills Section Styles */
+        .pay-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .bill-payee {
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bill-payee:hover {
+            background-color: rgba(0, 85, 150, 0.05);
+            border-color: var(--landmark-blue);
+        }
+
+        .bill-payee.active {
+            background-color: rgba(0, 85, 150, 0.1);
+            border-color: var(--landmark-blue);
+        }
+
+        .bill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        /* Main Content Container */
+        .main-content {
+            display: block;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .landmark-logo {
+                font-size: 1.3rem;
+            }
+            
+            .hero-section {
+                padding: 30px 0;
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .user-dashboard {
+                padding: 20px 0;
+                border-radius: 15px;
+                margin-top: -15px;
+            }
+            
+            .account-balance {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-card {
+                padding: 20px;
+            }
+            
+            .login-container, .transfer-container, .pay-container {
+                margin: 20px;
+                padding: 30px 25px;
+            }
+            
+            .mobile-bottom-nav {
+                display: flex;
+                justify-content: space-around;
+            }
+            
+            .container {
+                padding-bottom: 70px;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .account-balance {
+                font-size: 1.6rem;
+            }
+            
+            .dashboard-card {
+                padding: 15px;
+            }
+            
+            .login-container, .transfer-container, .pay-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen (Initially Visible) -->
+    <div id="loginScreen">
+        <!-- Header -->
+        <header class="landmark-header">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light py-3">
+                    <div class="container-fluid">
+                        <a class="navbar-brand landmark-logo" href="#">
+                            <i class="fas fa-landmark me-2"></i>Landmark<span>CREDIT UNION</span>
+                        </a>
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Login Section -->
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                    <div class="login-container">
+                        <h2 class="text-center mb-4" style="color: var(--landmark-blue);">Business Banking Login</h2>
+                        
+                        <div id="loginError" class="alert-danger" style="display: none;">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span id="errorMessage">Invalid username or password. Please try again.</span>
+                        </div>
+
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label for="username" class="form-label fw-bold">Username</label>
+                                <input type="text" class="form-control form-control-lg" id="username" name="username" 
+                                       placeholder="Enter your username" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-bold">Password</label>
+                                <input type="password" class="form-control form-control-lg" id="password" name="password" 
+                                       placeholder="Enter your password" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-landmark w-100 py-3 fw-bold">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <a href="#" style="color: var(--landmark-blue); text-decoration: none;">
+                                Forgot username/password?
+                            </a>
+                        </div>
+
+                        <div class="security-notice mt-4 p-3 rounded" style="background-color: rgba(0, 85, 150, 0.1); border-left: 4px solid var(--landmark-blue);">
+                            <i class="fas fa-shield-alt me-2" style="color: var(--landmark-blue);"></i>
+                            <strong>Security Tip:</strong> We'll never ask for your password via email or text.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="landmark-footer mt-5">
+            <div class="container">
+                <div class="row pt-4">
+                    <div class="col-12 text-center">
+                        <p>© 2025 Landmark Credit Union.</p>
+                        <p class="mt-3">landmarkcu.com</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard Screen (Initially Hidden) -->
+    <div id="dashboardScreen" style="display: none;">
+        <!-- Header -->
+        <header class="landmark-header sticky-top">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light py-3">
+                    <div class="container-fluid">
+                        <a class="navbar-brand landmark-logo" href="#">
+                            <i class="fas fa-landmark me-2"></i>Landmark<span>CREDIT UNION</span>
+                        </a>
+                        <div class="d-flex align-items-center">
+                            <button class="theme-toggle me-3" id="dashboardThemeToggle">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                            <div class="dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user-circle me-2 fs-4" style="color: var(--landmark-blue);"></i>
+                                    <span id="userDisplay" class="fw-bold">OJO TAIWO</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" id="settingsBtn"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                                    <li><a class="dropdown-item" href="#" id="helpBtn"><i class="fas fa-question-circle me-2"></i>Help</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Sign Out</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Container (Initially Visible) -->
+        <div id="mainContent" class="main-content">
+            <!-- User Dashboard -->
+            <section class="user-dashboard">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="dashboard-card">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h3 class="mb-1">OJO TAIWO & NOVEL THOMSON DELFREDA</h3>
+                                        <p class="text-muted mb-0">Account Number: 938372639378</p>
+                                    </div>
+                                    <span class="badge rounded-pill px-3 py-2" style="background: linear-gradient(135deg, var(--landmark-blue), var(--landmark-green)); color: white;">
+                                        ACTIVE
+                                    </span>
+                                </div>
+                                <div class="row align-items-center">
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <div class="text-muted">Available Balance</div>
+                                        <div class="account-balance">$212,000</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="text-muted">Current Balance</div>
+                                        <div class="h3 fw-bold">$0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="dashboard-card h-100">
+                                <h5 class="mb-3">Quick Actions</h5>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-landmark" id="transferFundsBtn">Transfer Funds</button>
+                                    <button class="btn btn-outline-primary" id="payBillsBtn">Pay Bills</button>
+                                    <button class="btn btn-outline-primary" id="viewStatementsBtn">View Statements</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-5 fw-bold mb-4">JOINT Business Checking Accounts</h1>
+                            <p class="lead mb-4">At Landmark Credit Union, we make handling your finances as hassle-free as possible, so you can focus on what's important—your business.</p>
+                            <a href="#" class="btn btn-landmark btn-lg px-4">Schedule Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account Comparison -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="text-center mb-5">Which Checking Account is Right for You?</h2>
+                    <p class="text-center mb-5">Whether you have a large, established company or a new small business, we have something for everyone.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="account-card">
+                                <div class="account-header">
+                                    <h3>Free Business Checking</h3>
+                                </div>
+                                <div class="account-body">
+                                    <h4 class="text-center mb-4">0.05% / 0.05% APY</h4>
+                                    <ul class="feature-list">
+                                        <li><strong>Designed For:</strong> Businesses with 100 or less transactions a month</li>
+                                        <li><strong>Minimum Daily Collected Balance:</strong> $0</li>
+                                        <li><strong>Transaction Fee:</strong> 100 Free, 20¢ for each transaction after 100</li>
+                                        <li><strong>Free Visa® Debit Card:</strong> Yes</li>
+                                    </ul>
+                                    <div class="text-center mt-4">
+                                        <a href="#" class="btn btn-landmark">Learn More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="account-card">
+                                <div class="account-header">
+                                    <h3>Business Checking Plus</h3>
+                                </div>
+                                <div class="account-body">
+                                    <h4 class="text-center mb-4">0.05% / 0.05% APY</h4>
+                                    <ul class="feature-list">
+                                        <li><strong>Designed For:</strong> Businesses with 250 or less transactions a month</li>
+                                        <li><strong>Minimum Daily Collected Balance:</strong> $2,500 ($10 monthly fee if below)</li>
+                                        <li><strong>Transaction Fee:</strong> 250 Free, 20¢ for each transaction after 250</li>
+                                        <li><strong>Free Visa® Debit Card:</strong> Yes</li>
+                                    </ul>
+                                    <div class="text-center mt-4">
+                                        <a href="#" class="btn btn-landmark">Learn More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="account-card">
+                                <div class="account-header">
+                                    <h3>Business Checking Plus Dividends</h3>
+                                </div>
+                                <div class="account-body">
+                                    <h4 class="text-center mb-4">0.05% / 0.05% APY</h4>
+                                    <ul class="feature-list">
+                                        <li><strong>Designed For:</strong> Businesses with 600 or less transactions a month</li>
+                                        <li><strong>Minimum Daily Collected Balance:</strong> $5,000 ($10 monthly fee if below)</li>
+                                        <li><strong>Transaction Fee:</strong> 600 Free, 20¢ for each transaction after 600</li>
+                                        <li><strong>Free Visa® Debit Card:</strong> Yes</li>
+                                    </ul>
+                                    <div class="text-center mt-4">
+                                        <a href="#" class="btn btn-landmark">Learn More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Transfer Funds Section (Hidden by default) -->
+        <div id="transferSection" class="hidden-section">
+            <section class="py-5">
+                <div class="container">
+                    <div class="transfer-container">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="mb-0" style="color: var(--landmark-blue);">Transfer Funds</h2>
+                            <button class="btn btn-outline-secondary" id="backToDashboardBtn">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </button>
+                        </div>
+
+                        <div class="transfer-step step-active">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h5 class="mb-1">Recipient Information</h5>
+                                <p class="text-muted mb-0">Enter recipient's bank details</p>
+                            </div>
+                        </div>
+
+                        <form id="transferForm">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="recipientName" class="form-label fw-bold">Recipient Name</label>
+                                        <input type="text" class="form-control" id="recipientName" 
+                                               placeholder="Enter full name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="bankName" class="form-label fw-bold">Bank Name</label>
+                                        <input type="text" class="form-control" id="bankName" 
+                                               placeholder="Enter bank name" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="accountNumber" class="form-label fw-bold">Account Number</label>
+                                        <input type="text" class="form-control" id="accountNumber" 
+                                               placeholder="Enter account number" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="routingNumber" class="form-label fw-bold">Routing Number</label>
+                                        <input type="text" class="form-control" id="routingNumber" 
+                                               placeholder="Enter routing number" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="transferAmount" class="form-label fw-bold">Transfer Amount ($)</label>
+                                        <input type="number" class="form-control" id="transferAmount" 
+                                               min="1" max="250000000" placeholder="0.00" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="transferDate" class="form-label fw-bold">Transfer Date</label>
+                                        <input type="date" class="form-control" id="transferDate" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="description" class="form-label fw-bold">Description (Optional)</label>
+                                <textarea class="form-control" id="description" rows="3" 
+                                          placeholder="Add a note about this transfer"></textarea>
+                            </div>
+
+                            <div class="confirmation-box">
+                                <h5><i class="fas fa-info-circle me-2"></i>Important Information</h5>
+                                <ul class="mb-0">
+                                    <li>Transfers may take 1-3 business days to process</li>
+                                    <li>Ensure all recipient information is accurate</li>
+                                    <li>Review transfer details before submitting</li>
+                                    <li>Daily transfer limit: $1,000,000</li>
+                                </ul>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-landmark btn-lg py-3">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Payment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Pay Bills Section (Hidden by default) -->
+        <div id="paySection" class="hidden-section">
+            <section class="py-5">
+                <div class="container">
+                    <div class="pay-container">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="mb-0" style="color: var(--landmark-blue);">Pay Bills</h2>
+                            <button class="btn btn-outline-secondary" id="backToDashboardFromPayBtn">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </button>
+                        </div>
+
+                        <div class="mb-5">
+                            <h5 class="mb-3">Quick Pay</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="bill-payee" data-payee="comcast">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bill-icon">
+                                                <i class="fas fa-tv"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Comcast Cable</h6>
+                                                <p class="text-muted mb-0">Account: ****2345</p>
+                                                <p class="mb-0"><strong>Due:</strong> $189.50 on 15th</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bill-payee" data-payee="electric">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bill-icon">
+                                                <i class="fas fa-bolt"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Electric Company</h6>
+                                                <p class="text-muted mb-0">Account: ****6789</p>
+                                                <p class="mb-0"><strong>Due:</strong> $450.75 on 20th</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h5 class="mb-3">Pay New Bill</h5>
+                            <form id="payBillForm">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="payeeName" class="form-label fw-bold">Payee Name</label>
+                                            <input type="text" class="form-control" id="payeeName" 
+                                                   placeholder="Enter payee name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="payeeAccount" class="form-label fw-bold">Account Number</label>
+                                            <input type="text" class="form-control" id="payeeAccount" 
+                                                   placeholder="Enter account number" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="billAmount" class="form-label fw-bold">Amount ($)</label>
+                                            <input type="number" class="form-control" id="billAmount" 
+                                                   min="1" placeholder="0.00" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="billDate" class="form-label fw-bold">Payment Date</label>
+                                            <input type="date" class="form-control" id="billDate" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="billMemo" class="form-label fw-bold">Memo (Optional)</label>
+                                    <input type="text" class="form-control" id="billMemo" 
+                                           placeholder="Add payment reference">
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-landmark btn-lg py-3">
+                                        <i class="fas fa-money-check-alt me-2"></i>Pay Bill
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="confirmation-box">
+                            <h5><i class="fas fa-clock me-2"></i>Payment Processing Time</h5>
+                            <ul class="mb-0">
+                                <li><strong>Electronic Payments:</strong> 1-2 business days</li>
+                                <li><strong>Check Payments:</strong> 5-7 business days</li>
+                                <li><strong>Same Day Payments:</strong> Available before 2 PM EST</li>
+                                <li>Cut-off time for same day: 2:00 PM EST</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Payment Confirmation Section (Hidden by default) -->
+        <div id="confirmationSection" class="hidden-section">
+            <section class="py-5">
+                <div class="container">
+                    <div class="transfer-container">
+                        <div class="text-center mb-5">
+                            <div class="mb-4" style="font-size: 4rem; color: var(--landmark-green);">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2 class="mb-3" style="color: var(--landmark-green);">Payment Initiated</h2>
+                            <p class="lead">Your transfer has been scheduled and is awaiting processing</p>
+                        </div>
+
+                        <div class="pending-payment">
+                            <h4 class="mb-3"><i class="fas fa-clock me-2"></i>Awaiting Payment Processing</h4>
+                            <p class="mb-2">The recipient's bank is currently processing your payment request.</p>
+                            <p class="mb-0"><strong>Status:</strong> <span class="badge bg-warning text-dark">Pending</span></p>
+                        </div>
+
+                        <div class="confirmation-box">
+                            <h5 class="mb-3">Transfer Details</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Recipient Name:</strong> <span id="confirmRecipientName"></span></p>
+                                    <p><strong>Bank Name:</strong> <span id="confirmBankName"></span></p>
+                                    <p><strong>Account Number:</strong> <span id="confirmAccountNumber"></span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Routing Number:</strong> <span id="confirmRoutingNumber"></span></p>
+                                    <p><strong>Transfer Amount:</strong> <span id="confirmAmount" class="account-balance"></span></p>
+                                    <p><strong>Transfer Date:</strong> <span id="confirmDate"></span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transaction-id">
+                            Transaction ID: <strong>TRX-<span id="transactionId">938372639378-</span><span id="randomId">7283</span></strong>
+                        </div>
+
+                        <div class="confirmation-box">
+                            <h5 class="mb-3"><i class="fas fa-exclamation-triangle me-2"></i>Next Steps Required</h5>
+                            <p>To complete this transaction:</p>
+                            <ol>
+                                <li>Deposit sufficient funds into your account (if not already available)</li>
+                                <li>Verify recipient information matches their bank records</li>
+                                <li>Wait for bank processing (1-3 business days)</li>
+                                <li>Check your email for confirmation from recipient's bank</li>
+                            </ol>
+                            <p class="mb-0 text-danger"><strong>Note:</strong> The recipient's bank may require additional verification before releasing funds.</p>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-outline-primary w-100 py-3" id="newTransferBtn">
+                                    <i class="fas fa-plus me-2"></i>New Transfer
+                                </button>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-landmark w-100 py-3" id="backToDashboardConfirmBtn">
+                                    <i class="fas fa-home me-2"></i>Back to Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- View Statements Section (Hidden by default) -->
+        <div id="statementsSection" class="hidden-section">
+            <section class="py-5">
+                <div class="container">
+                    <div class="transfer-container">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="mb-0" style="color: var(--landmark-blue);">Account Statements</h2>
+                            <button class="btn btn-outline-secondary" id="backToDashboardFromStatementsBtn">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </button>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="mb-3">Recent Statements</h5>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Period</th>
+                                            <th>Statement Date</th>
+                                            <th>Starting Balance</th>
+                                            <th>Ending Balance</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>February Period</td>
+                                            <td>Mar 1, 2026</td>
+                                            <td>$120,500</td>
+                                            <td>$212,000</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary">View</button>
+                                                <button class="btn btn-sm btn-landmark">Download</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>October Period</td>
+                                            <td>Nov 1, 2025</td>
+                                            <td>$45,750</td>
+                                            <td>$150,500</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary">View</button>
+                                                <button class="btn btn-sm btn-landmark">Download</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>September Period</td>
+                                            <td>Oct 1, 2025</td>
+                                            <td>$5,000</td>
+                                            <td>$150,750</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary">View</button>
+                                                <button class="btn btn-sm btn-landmark">Download</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="confirmation-box">
+                            <h5><i class="fas fa-download me-2"></i>Download Options</h5>
+                            <div class="d-grid gap-2 d-md-flex">
+                                <button class="btn btn-outline-primary">
+                                    <i class="fas fa-file-pdf me-2"></i>Download as PDF
+                                </button>
+                                <button class="btn btn-outline-primary">
+                                    <i class="fas fa-file-excel me-2"></i>Download as CSV
+                                </button>
+                                <button class="btn btn-outline-primary">
+                                    <i class="fas fa-print me-2"></i>Print Statement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-bottom-nav">
+            <a href="#" class="mobile-nav-item active" id="mobileHomeBtn">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="mobile-nav-item" id="mobileTransferBtn">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transfer</span>
+            </a>
+            <a href="#" class="mobile-nav-item" id="mobilePayBtn">
+                <i class="fas fa-credit-card"></i>
+                <span>Pay</span>
+            </a>
+            <a href="#" class="mobile-nav-item" id="mobileStatementsBtn">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Statements</span>
+            </a>
+        </nav>
+
+        <!-- Footer -->
+        <footer class="landmark-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <h5 class="mb-3">Routing Number</h5>
+                        <h4 class="text-primary">275079714</h4>
+                        <div class="ncua-badge">
+                            <i class="fas fa-shield-alt me-2"></i>Insured by NCUA
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <h5 class="mb-3">About Us</h5>
+                        <div class="footer-links">
+                            <a href="#">Careers</a>
+                            <a href="#">News</a>
+                            <a href="#">Locations</a>
+                            <a href="#">Schedule Appointment</a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <h5 class="mb-3">Learn</h5>
+                        <div class="footer-links">
+                            <a href="#">FAQs</a>
+                            <a href="#">Calculators</a>
+                            <a href="#">Events</a>
+                            <a href="#">Blog</a>
+                            <a href="#">Rates</a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <h5 class="mb-3">Your Membership</h5>
+                        <div class="footer-links">
+                            <a href="#">Log In/Register</a>
+                            <a href="#">Member Resources</a>
+                            <a href="#">Contact Us</a>
+                            <a href="#">Open Account</a>
+                            <a href="#">Digital Banking</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row pt-4 border-top border-secondary">
+                    <div class="col-12 text-center">
+                        <p>© 2025 Landmark Credit Union.</p>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <a href="#" class="text-white mx-2">Legal</a>
+                            <a href="#" class="text-white mx-2">Security</a>
+                            <a href="#" class="text-white mx-2">Privacy Policy</a>
+                            <a href="#" class="text-white mx-2">Site Map</a>
+                            <a href="#" class="text-white mx-2">Terms & Conditions</a>
+                        </div>
+                        <p class="mt-3">NMLS #401043<br>Equal Housing Opportunity</p>
+                        <p class="mt-3">landmarkcu.com</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginScreen = document.getElementById('loginScreen');
+            const dashboardScreen = document.getElementById('dashboardScreen');
+            const mainContent = document.getElementById('mainContent');
+            const transferSection = document.getElementById('transferSection');
+            const paySection = document.getElementById('paySection');
+            const confirmationSection = document.getElementById('confirmationSection');
+            const statementsSection = document.getElementById('statementsSection');
+            
+            const loginForm = document.getElementById('loginForm');
+            const loginError = document.getElementById('loginError');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userDisplay = document.getElementById('userDisplay');
+            
+            const themeToggle = document.getElementById('themeToggle');
+            const dashboardThemeToggle = document.getElementById('dashboardThemeToggle');
+            
+            // Main navigation buttons
+            const transferFundsBtn = document.getElementById('transferFundsBtn');
+            const payBillsBtn = document.getElementById('payBillsBtn');
+            const viewStatementsBtn = document.getElementById('viewStatementsBtn');
+            
+            // Back buttons
+            const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+            const backToDashboardFromPayBtn = document.getElementById('backToDashboardFromPayBtn');
+            const backToDashboardFromStatementsBtn = document.getElementById('backToDashboardFromStatementsBtn');
+            const backToDashboardConfirmBtn = document.getElementById('backToDashboardConfirmBtn');
+            
+            // Other buttons
+            const newTransferBtn = document.getElementById('newTransferBtn');
+            
+            // Mobile navigation buttons
+            const mobileHomeBtn = document.getElementById('mobileHomeBtn');
+            const mobileTransferBtn = document.getElementById('mobileTransferBtn');
+            const mobilePayBtn = document.getElementById('mobilePayBtn');
+            const mobileStatementsBtn = document.getElementById('mobileStatementsBtn');
+            
+            // Forms
+            const transferForm = document.getElementById('transferForm');
+            const payBillForm = document.getElementById('payBillForm');
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('transferDate').valueAsDate = tomorrow;
+            document.getElementById('billDate').valueAsDate = tomorrow;
+            
+            // Check if user is already logged in (from localStorage)
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showDashboard();
+            }
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcons(savedTheme);
+            
+            // Theme toggle functionality
+            themeToggle.addEventListener('click', toggleTheme);
+            dashboardThemeToggle.addEventListener('click', toggleTheme);
+            
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Check credentials
+                if (username === 'OJTAIWO' && password === 'THOMSONOJ') {
+                    // Store login state
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    
+                    // Show dashboard
+                    showDashboard();
+                } else {
+                    // Show error
+                    loginError.style.display = 'block';
+                }
+            });
+            
+            // Logout functionality
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Clear login state
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                
+                // Show login screen
+                showLogin();
+            });
+            
+            // Navigation button event listeners
+            transferFundsBtn.addEventListener('click', showTransferSection);
+            payBillsBtn.addEventListener('click', showPaySection);
+            viewStatementsBtn.addEventListener('click', showStatementsSection);
+            
+            // Mobile navigation button event listeners
+            mobileHomeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showMainContent();
+                updateMobileNav('home');
+            });
+            
+            mobileTransferBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showTransferSection();
+                updateMobileNav('transfer');
+            });
+            
+            mobilePayBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPaySection();
+                updateMobileNav('pay');
+            });
+            
+            mobileStatementsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showStatementsSection();
+                updateMobileNav('statements');
+            });
+            
+            // Back button event listeners
+            backToDashboardBtn.addEventListener('click', showMainContent);
+            backToDashboardFromPayBtn.addEventListener('click', showMainContent);
+            backToDashboardFromStatementsBtn.addEventListener('click', showMainContent);
+            backToDashboardConfirmBtn.addEventListener('click', showMainContent);
+            
+            // New Transfer button
+            newTransferBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showTransferSection();
+                updateMobileNav('transfer');
+            });
+            
+            // Transfer form submission
+            transferForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                processTransfer();
+            });
+            
+            // Pay Bill form submission
+            payBillForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                processBillPayment();
+            });
+            
+            // Bill payee click handlers
+            document.querySelectorAll('.bill-payee').forEach(payee => {
+                payee.addEventListener('click', function() {
+                    document.querySelectorAll('.bill-payee').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Pre-fill form with selected payee
+                    const payeeName = this.querySelector('h6').textContent;
+                    const account = this.querySelector('.text-muted').textContent.replace('Account: ', '');
+                    
+                    document.getElementById('payeeName').value = payeeName;
+                    document.getElementById('payeeAccount').value = account.replace('****', '');
+                    
+                    // Set amount based on payee
+                    if (payeeName.includes('Comcast')) {
+                        document.getElementById('billAmount').value = '189.50';
+                    } else if (payeeName.includes('Electric')) {
+                        document.getElementById('billAmount').value = '450.75';
+                    }
+                });
+            });
+            
+            function showDashboard() {
+                loginScreen.style.display = 'none';
+                dashboardScreen.style.display = 'block';
+                showMainContent();
+                updateMobileNav('home');
+                
+                // Set username if available
+                const savedUsername = localStorage.getItem('username');
+                if (savedUsername) {
+                    userDisplay.textContent = savedUsername;
+                }
+            }
+            
+            function showMainContent() {
+                mainContent.classList.remove('hidden-section');
+                mainContent.style.display = 'block';
+                
+                transferSection.classList.add('hidden-section');
+                transferSection.style.display = 'none';
+                
+                paySection.classList.add('hidden-section');
+                paySection.style.display = 'none';
+                
+                confirmationSection.classList.add('hidden-section');
+                confirmationSection.style.display = 'none';
+                
+                statementsSection.classList.add('hidden-section');
+                statementsSection.style.display = 'none';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            function showTransferSection() {
+                mainContent.classList.add('hidden-section');
+                mainContent.style.display = 'none';
+                
+                transferSection.classList.remove('hidden-section');
+                transferSection.style.display = 'block';
+                
+                paySection.classList.add('hidden-section');
+                paySection.style.display = 'none';
+                
+                confirmationSection.classList.add('hidden-section');
+                confirmationSection.style.display = 'none';
+                
+                statementsSection.classList.add('hidden-section');
+                statementsSection.style.display = 'none';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            function showPaySection() {
+                mainContent.classList.add('hidden-section');
+                mainContent.style.display = 'none';
+                
+                transferSection.classList.add('hidden-section');
+                transferSection.style.display = 'none';
+                
+                paySection.classList.remove('hidden-section');
+                paySection.style.display = 'block';
+                
+                confirmationSection.classList.add('hidden-section');
+                confirmationSection.style.display = 'none';
+                
+                statementsSection.classList.add('hidden-section');
+                statementsSection.style.display = 'none';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            function showStatementsSection() {
+                mainContent.classList.add('hidden-section');
+                mainContent.style.display = 'none';
+                
+                transferSection.classList.add('hidden-section');
+                transferSection.style.display = 'none';
+                
+                paySection.classList.add('hidden-section');
+                paySection.style.display = 'none';
+                
+                confirmationSection.classList.add('hidden-section');
+                confirmationSection.style.display = 'none';
+                
+                statementsSection.classList.remove('hidden-section');
+                statementsSection.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            function showConfirmationSection() {
+                mainContent.classList.add('hidden-section');
+                mainContent.style.display = 'none';
+                
+                transferSection.classList.add('hidden-section');
+                transferSection.style.display = 'none';
+                
+                paySection.classList.add('hidden-section');
+                paySection.style.display = 'none';
+                
+                confirmationSection.classList.remove('hidden-section');
+                confirmationSection.style.display = 'block';
+                
+                statementsSection.classList.add('hidden-section');
+                statementsSection.style.display = 'none';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            function showLogin() {
+                dashboardScreen.style.display = 'none';
+                loginScreen.style.display = 'block';
+                
+                // Clear form
+                loginForm.reset();
+                loginError.style.display = 'none';
+            }
+            
+            function processTransfer() {
+                // Get form values
+                const recipientName = document.getElementById('recipientName').value;
+                const bankName = document.getElementById('bankName').value;
+                const accountNumber = document.getElementById('accountNumber').value;
+                const routingNumber = document.getElementById('routingNumber').value;
+                const transferAmount = document.getElementById('transferAmount').value;
+                const transferDate = document.getElementById('transferDate').value;
+                
+                // Validate amount
+                if (parseFloat(transferAmount) > 1000000) {
+                    alert('Transfer amount exceeds daily limit of $1,000,000');
+                    return;
+                }
+                
+                if (parseFloat(transferAmount) <= 0) {
+                    alert('Please enter a valid transfer amount');
+                    return;
+                }
+                
+                // Populate confirmation page
+                document.getElementById('confirmRecipientName').textContent = recipientName;
+                document.getElementById('confirmBankName').textContent = bankName;
+                document.getElementById('confirmAccountNumber').textContent = accountNumber;
+                document.getElementById('confirmRoutingNumber').textContent = routingNumber;
+                document.getElementById('confirmAmount').textContent = '$' + parseFloat(transferAmount).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                document.getElementById('confirmDate').textContent = new Date(transferDate).toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // Generate random transaction ID
+                const randomId = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('randomId').textContent = randomId;
+                
+                // Show confirmation section
+                showConfirmationSection();
+                updateMobileNav('transfer');
+            }
+            
+            function processBillPayment() {
+                const payeeName = document.getElementById('payeeName').value;
+                const billAmount = document.getElementById('billAmount').value;
+                
+                alert(`Bill payment of $${billAmount} to ${payeeName} has been scheduled.`);
+                
+                // Reset form and go back to main content
+                payBillForm.reset();
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                document.getElementById('billDate').valueAsDate = tomorrow;
+                
+                showMainContent();
+                updateMobileNav('home');
+            }
+            
+            function toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcons(newTheme);
+            }
+            
+            function updateThemeIcons(theme) {
+                const icons = document.querySelectorAll('.theme-toggle i');
+                icons.forEach(icon => {
+                    icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                });
+            }
+            
+            function updateMobileNav(activeItem) {
+                // Remove active class from all mobile nav items
+                document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Add active class to the specified item
+                switch(activeItem) {
+                    case 'home':
+                        document.getElementById('mobileHomeBtn').classList.add('active');
+                        break;
+                    case 'transfer':
+                        document.getElementById('mobileTransferBtn').classList.add('active');
+                        break;
+                    case 'pay':
+                        document.getElementById('mobilePayBtn').classList.add('active');
+                        break;
+                    case 'statements':
+                        document.getElementById('mobileStatementsBtn').classList.add('active');
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
